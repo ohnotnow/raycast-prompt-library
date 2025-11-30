@@ -2,6 +2,7 @@ import {
   Action,
   ActionPanel,
   Clipboard,
+  closeMainWindow,
   Form,
   Icon,
   List,
@@ -65,6 +66,7 @@ function PromptListItem({ prompt, onRefresh }: { prompt: PromptFile; onRefresh: 
             shortcut={{ modifiers: ["cmd", "shift"], key: "c" }}
             onAction={() => push(<AppendForm prompt={prompt} />)}
           />
+          <Action.OpenInBrowser title="Open in Obsidian" icon={Icon.AppWindow} url={toObsidianURI(prompt.path)} />
           <Action.Open icon={Icon.Folder} title="Open Prompt File" target={prompt.path} />
           <ActionPanel.Section>
             <Action
@@ -108,6 +110,7 @@ async function copyPrompt(prompt: PromptFile, extraText?: string) {
     const combined = extraText && extraText.trim().length > 0 ? `${content.trimEnd()}\n\n${extraText}` : content;
     await Clipboard.copy(combined);
     await showToast(Toast.Style.Success, "Copied to clipboard", prompt.name);
+    await closeMainWindow();
   } catch (error) {
     await showToast(Toast.Style.Failure, "Failed to copy prompt", error instanceof Error ? error.message : `${error}`);
   }
@@ -149,6 +152,10 @@ function expandTilde(inputPath: string) {
     return path.join(os.homedir(), inputPath.slice(1));
   }
   return inputPath;
+}
+
+function toObsidianURI(filePath: string) {
+  return `obsidian://open?path=${encodeURIComponent(filePath)}`;
 }
 
 type Preferences = {

@@ -62,7 +62,7 @@ function PromptListItem({ prompt, onRefresh }: { prompt: PromptFile; onRefresh: 
           <Action
             title="Append Text and Copy"
             icon={Icon.Text}
-            shortcut={{ modifiers: ["cmd"], key: "enter" }}
+            shortcut={{ modifiers: ["cmd", "shift"], key: "c" }}
             onAction={() => push(<AppendForm prompt={prompt} />)}
           />
           <Action.Open icon={Icon.Folder} title="Open Prompt File" target={prompt.path} />
